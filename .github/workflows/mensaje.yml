@@ -1,13 +1,15 @@
-name: Notificacion Local de Push
+name: Auditoria Local de Cambios
 
 on: [push]
 
 jobs:
-  mensaje-personalizado:
-    runs-on: self-hosted 
+  registro-local:
+    runs-on: self-hosted
     steps:
-      - name: Saludo con datos del push
+      - name: Crear Log de Auditoria
         run: |
-          echo "Hola! Se ha detectado un push de: ${{ github.actor }}"
-          echo "En la rama: ${{ github.ref }}"
-          echo "Mensaje del commit: ${{ github.event.head_commit.message }}"
+          echo "-----------------------------------" >> registro_push.txt
+          echo "FECHA: $(Get-Date)" >> registro_push.txt
+          echo "USUARIO: ${{ github.actor }}" >> registro_push.txt
+          echo "COMMIT: ${{ github.event.head_commit.message }}" >> registro_push.txt
+          echo "ESTADO: Sincronizacion local completada" >> registro_push.txt
