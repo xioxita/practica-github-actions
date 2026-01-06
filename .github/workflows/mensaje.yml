@@ -1,4 +1,4 @@
-name: Auditoria Local de Cambios
+name: Registro Local de Cambios
 
 on: [push]
 
@@ -6,7 +6,7 @@ jobs:
   registro-local:
     runs-on: self-hosted
     steps:
-      - name: Crear Log de Auditoria
+      - name: Crear Log de Registros
         run: |
           echo "-----------------------------------" >> registro_push.txt
           echo "FECHA: $(Get-Date)" >> registro_push.txt
