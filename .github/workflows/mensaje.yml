@@ -8,6 +8,6 @@ jobs:
     steps:
       - name: Saludo con datos del push
         run: |
-          echo "¡Hola! Se ha detectado un push de: ${{ github.actor }}"
+          echo "Hola! Se ha detectado un push de: ${{ github.actor }}"
           echo "En la rama: ${{ github.ref }}"
           echo "Mensaje del commit: ${{ github.event.head_commit.message }}"
