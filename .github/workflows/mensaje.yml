@@ -1,0 +1,13 @@
+name: Notificacion Local de Push
+
+on: [push]
+
+jobs:
+  mensaje-personalizado:
+    runs-on: self-hosted 
+    steps:
+      - name: Saludo con datos del push
+        run: |
+          echo "¡Hola! Se ha detectado un push de: ${{ github.actor }}"
+          echo "En la rama: ${{ github.ref }}"
+          echo "Mensaje del commit: ${{ github.event.head_commit.message }}"
